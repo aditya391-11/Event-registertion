@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration | Online Event Registration System</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+}
+.register-box {
+  background:#fff;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.2);
+  width:100%;
+  max-width:450px;
+  text-align:center;
+}
+.register-box h2 { margin-bottom:20px; color:#333; }
+.form-group { margin-bottom:15px; text-align:left; }
+.form-group label { display:block; margin-bottom:6px; font-weight:600; color:#444; }
+.form-group input {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  outline:none;
+  transition:0.3s;
+}
+.form-group input:focus { border-color:#c33764; box-shadow:0 0 6px rgba(195,55,100,0.5); }
+.btn {
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#c33764;
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:10px;
+}
+.btn:hover { background:#a52a55; }
+.extra { margin-top:15px; font-size:14px; }
+.extra a { color:#c33764; text-decoration:none; font-weight:600; }
+.extra a:hover { text-decoration:underline; }
+
+/* Popup styling */
+.popup {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity:0;
+  transition: 0.3s ease-in-out;
+  z-index: 999;
+}
+.popup.active { visibility: visible; opacity:1; }
+.popup-content {
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+  width: 320px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+.popup-content h3 { margin-bottom:12px; color:#c33764; }
+.popup-content button {
+  padding:10px 20px;
+  border:none;
+  background:#c33764;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+.popup-content button:hover { background:#a52a55; }
+
+.registrations {
+  margin-top:15px; 
+  text-align:left; 
+  font-size:14px; 
+  max-height:200px; 
+  overflow-y:auto; 
+  border-top:1px solid #ccc; 
+  padding-top:10px; 
+}
+.registrations div { 
+  padding:10px 0; 
+  border-bottom:1px solid #eee; 
+}
+.count { margin-bottom:10px; font-weight:600; color:#c33764; }
+</style>
+</head>
+<body>
+
+<div class="register-box">
+  <h2>Create an Account</h2>
+
+  <div class="count">
+    You have registered <span id="regCount">0</span> times.
+  </div>
+
+  <form id="registerForm">
+    <div class="form-group">
+      <label for="fullname">👤 Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">📧 Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">📞 Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">🔑 Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+    </div>
+
+    <div class="form-group">
+      <label for="confirm-password">✅ Confirm Password</label>
+      <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password" required>
+    </div>
+
+    <button type="submit" class="btn">Register</button>
+  </form>
+
+  <div class="extra">
+    Already have an account? <a href="login.html">Login</a>
+  </div>
+
+  <div class="registrations" id="myRegistrations">
+    <h4>My Registrations:</h4>
+  </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3>🎉 Thank You!</h3>
+    <p>Your registration is complete.</p>
+    <button onclick="Ok()">OK</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('registerForm');
+const popup = document.getElementById('popup');
+const registrationsDiv = document.getElementById('myRegistrations');
+const regCountSpan = document.getElementById('regCount');
+
+// Load previous registrations from localStorage
+let myRegistrations = JSON.parse(localStorage.getItem('myRegistrations') || '[]');
+
+displayRegistrations();
+updateCount();
+
+// Handle form submission
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const fullname = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm-password').value;
+
+  if(password !== confirm){
+    alert("❌ Passwords do not match!");
+    return;
+  }
+
+  const entry = { fullname, email, phone, date: new Date().toLocaleString() };
+  myRegistrations.push(entry);
+  localStorage.setItem('myRegistrations', JSON.stringify(myRegistrations));
+
+  displayRegistrations();
+  updateCount();
+
+  popup.classList.add('active');
+  form.reset();
+});
+
+// Show all registrations
+function displayRegistrations(){
+  registrationsDiv.innerHTML = "<h4>My Registrations:</h4>";
+
+  if(myRegistrations.length === 0){
+    registrationsDiv.innerHTML += "<p>No registrations yet.</p>";
+    return;
+  }
+
+  myRegistrations.forEach((reg, i) => {
+    registrationsDiv.innerHTML += `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <b>${i+1}. ${reg.fullname}</b><br>
+          📧 ${reg.email} | 📞 ${reg.phone} | 🕒 ${reg.date}
+        </div>
+
+        <button onclick="deleteRegistration(${i})" 
+          style="
+            background:#ff4d4d;
+            color:#fff;
+            border:none;
+            padding:4px 10px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:12px;
+            margin-left:10px;
+          ">
+          ❌ Delete
+        </button>
+      </div>
+    `;
+  });
+}
+
+// Delete a registration
+function deleteRegistration(index){
+  if(confirm("Are you sure you want to delete this registration?")){
+    myRegistrations.splice(index, 1);
+    localStorage.setItem('myRegistrations', JSON.stringify(myRegistrations));
+    displayRegistrations();
+    updateCount();
+  }
+}
+
+// Update count
+function updateCount(){
+  regCountSpan.textContent = myRegistrations.length;
+}
+
+// Close popup and redirect
+function Ok(){
+  popup.classList.remove('active');
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>

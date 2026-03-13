@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* STRONG PROFESSIONAL GRADIENT BACKGROUND */
+            background: linear-gradient(135deg, #003973, #E5E5BE);
+        }
+
+        /* Glassmorphism Card */
+        .container {
+            width: 420px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 0.7s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        label {
+            color: #fff;
+            font-size: 14px;
+            margin-top: 12px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #ffcc00;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e6b800;
+        }
+
+        /* POPUP */
+        #popup {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(0,255,0,0.3);
+            font-weight: 600;
+            animation: fadeIn 0.4s;
+        }
+
+        #popup.active {
+            display: block;
+        }
+
+        #popup button {
+            background: #007bff;
+            margin-top: 10px;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Register for Event</h2>
+
+        <form id="registerForm">
+
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Your Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label>Your Phone</label>
+            <input type="text" id="phone" placeholder="Enter your phone number">
+
+            <label>Select Event</label>
+            <select id="event">
+                <option value="">-- Select Event --</option>
+                <option value="Conference">Conference</option>
+                <option value="Sports Fest">Sports Fest</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Festival Night">Festival Night</option>
+            </select>
+
+            <button type="submit">Register Now</button>
+        </form>
+
+        <div id="popup">
+            <h3>🎉 Registration Successful!</h3>
+            <button onclick="goToView()">View Registration</button>
+        </div>
+    </div>
+
+    <script>
+        // ⭐ AUTO SELECT EVENT FROM URL
+        const params = new URLSearchParams(window.location.search);
+        const eventFromURL = params.get("event");
+
+        if (eventFromURL) {
+            document.getElementById("event").value = eventFromURL;
+        }
+
+        const form = document.getElementById("registerForm");
+        const popup = document.getElementById("popup");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const now = new Date();
+            const formData = {
+                name: document.getElementById("name").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                phone: document.getElementById("phone").value.trim(),
+                event: document.getElementById("event").value,
+                dateTime: now.toLocaleString()
+            };
+
+            if (!formData.name || !formData.email || !formData.phone || !formData.event) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            try {
+                const res = await fetch("http://localhost:5000/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(formData)
+                });
+
+                if (res.ok) popup.classList.add("active");
+                else alert("Error saving registration!");
+
+            } catch (err) {
+                alert("Cannot connect to server. Start Node backend.");
+            }
+        });
+
+        function goToView() {
+            window.location.href = "view-registration.html";
+        }
+    </script>
+
+</body>
+</html>

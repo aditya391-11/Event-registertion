@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Details</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        padding: 40px;
+        color: white;
+    }
+    .card {
+        background: white;
+        color: black;
+        padding: 25px;
+        max-width: 700px;
+        margin: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    .btn {
+        background: #007bff;
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 16px;
+        display: inline-block;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2 id="eventTitle">Loading...</h2>
+    <img id="eventImg" src="" alt="">
+    <p id="eventDesc"></p>
+
+    <a id="regBtn" class="btn">Register Now</a>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const eventName = params.get("event");
+
+    const title = document.getElementById("eventTitle");
+    const desc = document.getElementById("eventDesc");
+    const img = document.getElementById("eventImg");
+    const regBtn = document.getElementById("regBtn");
+
+    // Set content dynamically
+    if(eventName === "Annual Sports Meet"){
+        title.textContent = "Annual Sports Meet – Play, Compete & Win";
+        img.src = "sports.jpg";
+        desc.textContent = "Experience competitive sports and teamwork!";
+    }
+    else if(eventName === "Full-Stack Workshop"){
+        title.textContent = "Full-Stack Development Workshop";
+        img.src = "workshop.jpg";
+        desc.textContent = "Hands-on coding session to build real-world projects!";
+    }
+    else if(eventName === "Tech Innovation Conference"){
+        title.textContent = "Tech Innovation Conference";
+        img.src = "conference.jpg";
+        desc.textContent = "Learn from industry leaders and tech experts!";
+    }
+    else if(eventName === "Cultural Fest"){
+        title.textContent = "Cultural Fest – Celebrate Talent";
+        img.src = "fest.jpg";
+        desc.textContent = "Enjoy music, dance, drama, and creativity!";
+    }
+
+    // Redirect to register page with selected event
+    regBtn.href = "event-register1.html?event=" + encodeURIComponent(eventName);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events | Online Event Registration System</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #f7f9fc;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background: #4f46e5;
+      padding: 15px 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .container {
+      width: min(1100px, 92%);
+      margin: 20px auto;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+    .card .p { padding: 14px; }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+  <header><h1>Upcoming Events</h1></header>
+
+  <div class="container">
+    <h2>Find and Register for Events</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="images/sports.jpg" alt="Sports image">
+        <div class="p">
+          <h3>⚽ Annual Sports Meet</h3>
+          <p>Play, compete and win!</p>
+          <a class="btn" href="event-register.html?event=Sports Event">Register</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/workshop.jpg" alt="Workshop">
+        <div class="p">
+          <h3>🚀 Full Stack Workshop</h3>
+          <p>Learn, build, and launch your career.</p>
+          <a class="btn" href="event-register.html?event=Workshop">Register</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/conference.jpg" alt="Conference">
+        <div class="p">
+          <h3>🎤 Tech Innovation Conference</h3>
+          <p>Connect with industry leaders.</p>
+          <a class="btn" href="event-register.html?event=Tech Conference">Register</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/fest.jpg" alt="Fest">
+        <div class="p">
+          <h3>🎉 Cultural Fest</h3>
+          <p>Celebrate talent and creativity!</p>
+          <a class="btn" href="event-register.html?event=Cultural Fest">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
